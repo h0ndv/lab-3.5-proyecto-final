@@ -1,5 +1,7 @@
 # Actividad 3.5. Proyecto final: priorización de la formalización laboral en el sector TIC
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/h0ndv/lab-3.5-proyecto-final/blob/main/IEI097_Proyecto_Final_G01.ipynb)
+
 **IEI097 Minería de Datos · Unidad III · Laboratorio**
 **Grupo G01:** Sebastián Espinoza y Pohla López
 
@@ -69,7 +71,9 @@ python -m venv .venv
 .venv\Scripts\jupyter lab IEI097_Proyecto_Final_G01.ipynb
 ```
 
-Colab: el repositorio es privado, así que la primera celda clona con un token de GitHub guardado
+Colab: el botón *Open in Colab* abre el notebook. Como el repositorio es privado, la primera vez
+Colab pide autorizar GitHub con la opción «Include private repos», y solo funciona para cuentas con
+acceso al repositorio. El botón no trae `datos/`: la primera celda clona con un token de GitHub guardado
 en Colab Secrets como `GITHUB_TOKEN` y luego quita el token de la configuración del clon. Después
 se ejecuta Entorno de ejecución → Reiniciar sesión y ejecutar todo. Colab usa sus propias versiones
 de las librerías, que pueden mover levemente las cifras. El notebook verifica el SHA-256 del CSV
