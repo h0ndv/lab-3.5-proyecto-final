@@ -15,7 +15,8 @@ el cupo trimestral y la regla de no repetición.
 | `IEI097_Proyecto_Final_G01.ipynb` | Notebook ejecutado: EDA, preparación, modelado, evaluación y contraste |
 | `IEI097_Informe_G01.pdf` | Informe CRISP-DM de la Actividad 2.13 |
 | `datos/ene_informacion_comunicaciones_2022_2025.csv` | Extracto de la ENE, 8.400 × 25 |
-| `figuras/` | Nueve gráficos generados por el notebook y el protocolo en JSON |
+| `datos/README.md` | Fuente, construcción, hash y privacidad del extracto |
+| `figuras/` | Diez gráficos generados por el notebook y el protocolo en JSON |
 | `evidencias_mlflow/` | Capturas de la interfaz de MLflow |
 | `mlflow.db`, `mlruns/` | Backend SQLite, artefactos y modelos del experimento `IEI097-G01` |
 | `requirements.txt` | Versiones con que se ejecutó el notebook |
@@ -28,7 +29,7 @@ cobertura y las demás métricas se miden sobre las personas de prueba que no ap
 entrenamiento (319 personas informales).
 
 El modelo se eligió como pide el informe: por cobertura y sin tocar la prueba, en una validación
-temporal dentro de entrenamiento (2022 → 2023). El Random Forest llegó a 0,660 y la logística a 0,636.
+temporal dentro de entrenamiento (2022 → 2023). El Random Forest llegó a 0,660 y la regresión logística a 0,636.
 
 | Modelo | Contactos | Cobertura | Precisión | F1 | PR-AUC | ROC-AUC |
 |---|---:|---:|---:|---:|---:|---:|
@@ -40,14 +41,14 @@ temporal dentro de entrenamiento (2022 → 2023). El Random Forest llegó a 0,66
 | Dummy (un solo orden al azar) | 749 | 0,229 | 0,097 | 0,129 | 0,103 | 0,500 |
 
 Criterio de éxito del informe: cobertura ≥ 0,65. Se cumple con el Random Forest (0,708; media de
-cinco semillas 0,700, mínimo 0,693) y, por poco, con la logística. La cobertura ponderada por
+cinco semillas 0,700, mínimo 0,693) y, por poco, con la regresión logística. La cobertura ponderada por
 `factor_anual` del Random Forest es 0,658. La mejora esperada de +30 puntos sobre la regla de
 negocio se cumple contra la regla del informe (+36), pero no contra la regla con el cupo completo
 (+26). La precisión por contacto (0,306) es tres veces la tasa base del universo evaluado (0,103).
 
 | # | Hipótesis | Resultado |
 |---|---|---|
-| H1 | El Random Forest supera a la logística | Se confirma: +5,6 puntos, IC 95 % [2,2; 9,1]; las cinco semillas quedan sobre la logística |
+| H1 | El Random Forest supera a la regresión logística | Se confirma: +5,6 puntos, IC 95 % [2,2; 9,1]; las cinco semillas quedan sobre la regresión logística |
 | H2 | Excluir `categoria_ocupacion` cuesta menos de 3 puntos | No concluyente: cuesta 1,6 puntos, pero el IC 95 % [-1,6; 5,0] no descarta más de 3 |
 | H3 | La regla de no repetición no reduce la cobertura | Se confirma: +3,4 puntos, IC 95 % [0,3; 6,6] |
 | H4 | La partición temporal da menos cobertura que la aleatoria | No concluyente: +2,0 puntos sobre las mismas 596 personas, IC 95 % [-2,9; 7,8] |
@@ -86,8 +87,8 @@ El experimento `IEI097-G01` tiene 18 runs:
 - un run por modelo (`dummy-most-frequent`, `logistica-balanceada`, `random-forest-balanced`), con
   parámetros, métricas, etiquetas, matriz de confusión, protocolo JSON y el modelo ajustado como
   *logged model*;
-- runs anidados por cada combinación de hiperparámetros de la búsqueda (3 de la logística y 4 del
-  bosque) y por cada semilla de la réplica del bosque (5);
+- runs anidados por cada combinación de hiperparámetros de la búsqueda (3 de la regresión logística y 4 del
+  Random Forest) y por cada semilla de la réplica del Random Forest (5);
 - tres runs de referencia sin modelo: las dos versiones de la regla de cuenta propia y el azar.
 
 Para abrir la interfaz desde la raíz del repositorio:
