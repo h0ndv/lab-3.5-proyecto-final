@@ -72,13 +72,11 @@ python -m venv .venv
 .venv\Scripts\jupyter lab IEI097_Proyecto_Final_G01.ipynb
 ```
 
-Colab: el botón *Open in Colab* abre el notebook. Como el repositorio es privado, la primera vez
-Colab pide autorizar GitHub con la opción «Include private repos», y solo funciona para cuentas con
-acceso al repositorio. El botón no trae `datos/`: la primera celda clona con un token de GitHub guardado
-en Colab Secrets como `GITHUB_TOKEN` y luego quita el token de la configuración del clon. Después
-se ejecuta Entorno de ejecución → Reiniciar sesión y ejecutar todo. Colab usa sus propias versiones
-de las librerías, que pueden mover levemente las cifras. El notebook verifica el SHA-256 del CSV
-antes de cargarlo.
+Colab: el botón *Open in Colab* abre el notebook. El botón no trae `datos/`: la primera celda clona el
+repositorio (público, sin token). Si el repo volviera a ser privado, hace falta `GITHUB_TOKEN` en Colab
+Secrets. Después conviene Entorno de ejecución → Reiniciar sesión y ejecutar todo. Colab usa sus propias
+versiones de las librerías, que pueden mover levemente las cifras. El notebook verifica el SHA-256 del
+CSV antes de cargarlo.
 
 ## MLflow
 
